@@ -24,7 +24,7 @@ export default function Stamp({
 }) {
   const id = useId().replace(/[^a-zA-Z0-9]/g, "");
   const color = COLORS[concept] ?? "#e4532c";
-  const width = small ? 180 : 235;
+  const width = small ? 205 : 265;
   const long = name.length >= 7;
   const now = new Date();
   const date = `${now.toLocaleDateString("en-US", { month: "short" }).toUpperCase()} ${now.getFullYear()}`;
@@ -68,7 +68,7 @@ export default function Stamp({
             x="145"
             y={long ? 74 : 76}
             textAnchor="middle"
-            fontSize={long ? 25 : 30}
+            fontSize={long ? 28 : 34}
             fontWeight="700"
             letterSpacing={long ? 1.5 : 3}
             fill="currentColor"
