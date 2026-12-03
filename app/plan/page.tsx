@@ -5,6 +5,7 @@ import { useState } from "react";
 import RegionPicker from "@/components/RegionPicker";
 import StopList from "@/components/StopList";
 import Ticket from "@/components/Ticket";
+import Icon from "@/components/Icon";
 import VarietySlider from "@/components/VarietySlider";
 import { buildItinerary, personaOf } from "@/lib/engine";
 import { REGION_NAMES } from "@/lib/meta";
@@ -87,7 +88,7 @@ export default function PlanPage() {
           <VarietySlider />
           <p className="muted hint">세부 지역은 여러 개 고를 수 있어요. 고른 동네 위주로 짜고, 모자라면 같은 권역에서 채워요.</p>
           <button className="btn-primary" type="button" onClick={generate}>
-            {plan ? "일정 다시 짜기 🔄" : "성향 맞춤 일정 만들기 →"}
+            {plan ? <>일정 다시 짜기 <Icon name="refresh" /></> : "성향 맞춤 일정 만들기 →"}
           </button>
         </Ticket>
       </div>

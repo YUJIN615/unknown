@@ -1,11 +1,11 @@
 import type { ConceptKey, Question } from "./types";
 
-export const CONCEPTS: Record<ConceptKey, { label: string; emo: string }> = {
-  heal: { label: "자연·힐링", emo: "🌿" },
-  food: { label: "미식", emo: "🍜" },
-  art: { label: "문화·예술", emo: "🎨" },
-  act: { label: "액티비티", emo: "🏄" },
-  photo: { label: "감성·사진", emo: "📷" },
+export const CONCEPTS: Record<ConceptKey, { label: string; icon: string }> = {
+  heal: { label: "자연·힐링", icon: "leaf" },
+  food: { label: "미식", icon: "bowl" },
+  art: { label: "문화·예술", icon: "palette" },
+  act: { label: "액티비티", icon: "wave" },
+  photo: { label: "감성·사진", icon: "camera" },
 };
 
 /** 권역 → 세부 지역 */

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Black_Han_Sans, Gowun_Dodum } from "next/font/google";
+import { IBM_Plex_Sans_KR, Gowun_Dodum } from "next/font/google";
 import DockBar from "@/components/DockBar";
 import { USING_GENERATED } from "@/lib/spots";
 import "./globals.css";
 
-const display = Black_Han_Sans({
-  weight: "400",
+const display = IBM_Plex_Sans_KR({
+  weight: "700",
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",

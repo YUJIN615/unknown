@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import Ticket from "@/components/Ticket";
+import Icon from "@/components/Icon";
+import { CONCEPTS } from "@/lib/meta";
 import VarietySlider from "@/components/VarietySlider";
 import { personaOf, weightedRandom } from "@/lib/engine";
 import { ACTIVITIES } from "@/lib/activities";
@@ -58,13 +60,13 @@ export default function RandomPage() {
             <div className={`random-card${rolling ? " rolling" : ""}`}>
               {activity ? (
                 <>
-                  <span className="emo">{activity.emo}</span>
+                  <span className="emo"><Icon name={CONCEPTS[activity.tags[0]].icon} size={40} /></span>
                   <h3>{activity.name}</h3>
                   <p>{activity.desc}</p>
                 </>
               ) : (
                 <>
-                  <span className="emo">🎰</span>
+                  <span className="emo"><Icon name="dice" size={40} /></span>
                   <h3>버튼을 누르면 뽑혀요</h3>
                   <p>성향에 맞을수록 자주 나오고, 가끔 의외의 카드도 섞여 있어요.</p>
                 </>
@@ -78,7 +80,7 @@ export default function RandomPage() {
                   aria-pressed={fb === 1}
                   onClick={() => setFeedback(activity.name, fb === 1 ? 0 : 1)}
                 >
-                  👍 좋아요
+                  <Icon name="up" /> 좋아요
                 </button>
                 <button
                   type="button"
@@ -86,12 +88,12 @@ export default function RandomPage() {
                   aria-pressed={fb === -1}
                   onClick={() => setFeedback(activity.name, fb === -1 ? 0 : -1)}
                 >
-                  👎 별로예요
+                  <Icon name="down" /> 별로예요
                 </button>
               </div>
             )}
             <button className="btn-primary btn-accent" type="button" onClick={roll}>
-              {activity ? "다시 뽑기 🎲" : "오늘의 활동 뽑기 🎲"}
+              {activity ? "다시 뽑기" : "오늘의 활동 뽑기"} <Icon name="dice" />
             </button>
             <div style={{ textAlign: "left", marginTop: 14 }}>
               <VarietySlider />

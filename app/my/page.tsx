@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useState } from "react";
 import ProfileChips from "@/components/ProfileChips";
+import Stamp from "@/components/Stamp";
 import Ticket from "@/components/Ticket";
+import Icon from "@/components/Icon";
 import VarietySlider from "@/components/VarietySlider";
 import { personaOf } from "@/lib/engine";
 import { clearAllPrefs, useBookmarks, useFeedback, useSavedCourses } from "@/lib/prefs";
@@ -37,7 +39,7 @@ export default function MyPage() {
         {profile ? (
           <div className="persona tight">
             <p className="muted">내 여행 성향</p>
-            <div className={`stamp small c-${profile.concept}`}>{personaOf(profile).name}</div>
+            <Stamp name={personaOf(profile).name} concept={profile.concept} small />
             <ProfileChips profile={profile} />
             <span className="profile-links" style={{ justifyContent: "center", marginTop: 10 }}>
               <Link className="back-link" href="/quiz">
@@ -66,10 +68,10 @@ export default function MyPage() {
 
       <Ticket head="내 기록" right="STATS">
         <div className="trait-row left" style={{ justifyContent: "flex-start" }}>
-          <span className="chip">👍 좋아요 {likes}</span>
-          <span className="chip">👎 별로예요 {dislikes}</span>
-          <span className="chip">🔖 장소 {bookmarks.length}</span>
-          <span className="chip">🗺 코스 {courses.length}</span>
+          <span className="chip"><Icon name="up" /> 좋아요 {likes}</span>
+          <span className="chip"><Icon name="down" /> 별로예요 {dislikes}</span>
+          <span className="chip"><Icon name="bookmark" /> 장소 {bookmarks.length}</span>
+          <span className="chip"><Icon name="map" /> 코스 {courses.length}</span>
         </div>
         <Link className="back-link" href="/saved" style={{ display: "inline-block", marginTop: 12 }}>
           저장 목록 보러 가기 →

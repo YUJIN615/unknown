@@ -27,7 +27,7 @@ export default function SavedPlacesPage() {
         <Ticket head="저장한 장소" right={`${spots.length}곳`} punch>
           {spots.length === 0 ? (
             <p className="muted">
-              아직 저장한 장소가 없어요. 일정이나 코스에서 장소를 눌러 상세를 열고 🔖 저장을 눌러보세요.
+              아직 저장한 장소가 없어요. 일정이나 코스에서 장소를 눌러 상세를 열고 저장을 눌러보세요.
             </p>
           ) : (
             spots.map((spot) => (

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import ProfileChips from "@/components/ProfileChips";
+import Stamp from "@/components/Stamp";
 import Ticket from "@/components/Ticket";
 import { personaOf } from "@/lib/engine";
 import { useProfile } from "@/lib/useProfile";
@@ -23,7 +24,7 @@ export default function Home() {
           <>
             <div className="persona tight">
               <p className="muted">내 여행 성향</p>
-              <div className={`stamp small c-${profile.concept}`}>{personaOf(profile).name}</div>
+              <Stamp name={personaOf(profile).name} concept={profile.concept} small />
               <ProfileChips profile={profile} />
             </div>
             <span className="profile-links">

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import SpotModal from "./SpotModal";
+import Icon from "./Icon";
 import { fbKey } from "@/lib/engine";
 import { CAT_LABELS } from "@/lib/meta";
 import { useFeedback } from "@/lib/prefs";
@@ -27,8 +28,8 @@ export default function StopList({ stops }: { stops: Stop[] }) {
             </span>
             <strong className="stop-name">
               {spot.name}
-              {feedback[fbKey(spot)] === 1 && <span className="fb-mark"> 👍</span>}
-              {feedback[fbKey(spot)] === -1 && <span className="fb-mark"> 👎</span>}
+              {feedback[fbKey(spot)] === 1 && <span className="fb-mark"> <Icon name="up" size={11} /></span>}
+              {feedback[fbKey(spot)] === -1 && <span className="fb-mark"> <Icon name="down" size={11} /></span>}
             </strong>
             <span className="stop-desc">{spot.desc}</span>
           </span>

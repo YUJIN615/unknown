@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Fragment, useState } from "react";
 import StopList from "@/components/StopList";
 import Ticket from "@/components/Ticket";
+import Icon from "@/components/Icon";
 import { fbKey } from "@/lib/engine";
 import { useSavedCourses } from "@/lib/prefs";
 import { SPOTS } from "@/lib/spots";
@@ -34,7 +35,7 @@ export default function SavedCoursesPage() {
         <Ticket head="저장한 코스" right={`${courses.length}개`} punch>
           {courses.length === 0 ? (
             <p className="muted">
-              아직 저장한 코스가 없어요. 당일치기 코스를 펼친 뒤 🔖 이 코스 저장을 눌러보세요.
+              아직 저장한 코스가 없어요. 당일치기 코스를 펼친 뒤 "이 코스 저장"을 눌러보세요.
             </p>
           ) : (
             courses.map((c) => {
@@ -84,7 +85,7 @@ export default function SavedCoursesPage() {
                       )}
                       <div className="saved-course-actions">
                         <button type="button" onClick={() => removeCourse(c.id)}>
-                          🗑 코스 삭제
+                          <Icon name="trash" /> 코스 삭제
                         </button>
                       </div>
                     </div>

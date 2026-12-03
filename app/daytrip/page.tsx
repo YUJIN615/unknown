@@ -5,6 +5,7 @@ import { Fragment, useState } from "react";
 import RegionPicker from "@/components/RegionPicker";
 import StopList from "@/components/StopList";
 import Ticket from "@/components/Ticket";
+import Icon from "@/components/Icon";
 import VarietySlider from "@/components/VarietySlider";
 import { buildCourses, distKm, fbKey, personaOf } from "@/lib/engine";
 import { REGION_NAMES } from "@/lib/meta";
@@ -106,7 +107,7 @@ export default function DaytripPage() {
               setOpen(null);
             }}
           >
-            {courses ? "코스 다시 뽑기 🔄" : "하루 코스 3개 추천받기 →"}
+            {courses ? <>코스 다시 뽑기 <Icon name="refresh" /></> : "하루 코스 3개 추천받기 →"}
           </button>
 
           {courses?.map((c) => {
@@ -155,7 +156,7 @@ export default function DaytripPage() {
                       style={{ marginTop: 10 }}
                       onClick={() => toggleCourse(toSaved(c))}
                     >
-                      {isSaved(c) ? "🔖 코스 저장됨 (누르면 해제)" : "🔖 이 코스 저장"}
+                      <Icon name="bookmark" /> {isSaved(c) ? "코스 저장됨 (누르면 해제)" : "이 코스 저장"}
                     </button>
                     <p className="muted hint" style={{ margin: "8px 0 0" }}>
                       장소를 누르면 사진·소개·지도 링크를 볼 수 있어요.

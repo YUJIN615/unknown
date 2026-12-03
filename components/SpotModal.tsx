@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Icon from "./Icon";
 import { fbKey } from "@/lib/engine";
 import { CAT_LABELS, CONCEPTS } from "@/lib/meta";
 import { useBookmarks, useFeedback } from "@/lib/prefs";
@@ -81,7 +82,7 @@ export default function SpotModal({ spot, onClose }: { spot: Spot; onClose: () =
             <span className="chip">{"₩".repeat(spot.cost)}</span>
             {spot.tags.map((t) => (
               <span className="chip" key={t}>
-                {CONCEPTS[t].emo} {CONCEPTS[t].label}
+                <Icon name={CONCEPTS[t].icon} /> {CONCEPTS[t].label}
               </span>
             ))}
           </div>
@@ -101,7 +102,7 @@ export default function SpotModal({ spot, onClose }: { spot: Spot; onClose: () =
               aria-pressed={fb === 1}
               onClick={() => setFeedback(key, fb === 1 ? 0 : 1)}
             >
-              👍 좋아요
+              <Icon name="up" /> 좋아요
             </button>
             <button
               type="button"
@@ -109,7 +110,7 @@ export default function SpotModal({ spot, onClose }: { spot: Spot; onClose: () =
               aria-pressed={fb === -1}
               onClick={() => setFeedback(key, fb === -1 ? 0 : -1)}
             >
-              👎 별로예요
+              <Icon name="down" /> 별로예요
             </button>
             <button
               type="button"
@@ -117,7 +118,7 @@ export default function SpotModal({ spot, onClose }: { spot: Spot; onClose: () =
               aria-pressed={saved}
               onClick={() => toggleBookmark(key)}
             >
-              {saved ? "🔖 저장됨" : "🔖 저장"}
+              <Icon name="bookmark" /> {saved ? "저장됨" : "저장"}
             </button>
           </div>
           <p className="muted hint" style={{ margin: "6px 0 0" }}>
@@ -126,11 +127,11 @@ export default function SpotModal({ spot, onClose }: { spot: Spot; onClose: () =
 
           <div className="btn-row">
             <a href={mapHref} target="_blank" rel="noreferrer">
-              <button type="button">카카오맵에서 보기 ↗</button>
+              <button type="button">카카오맵에서 보기</button>
             </a>
             {detail?.homepage && (
               <a href={detail.homepage} target="_blank" rel="noreferrer">
-                <button type="button">홈페이지 ↗</button>
+                <button type="button">홈페이지</button>
               </a>
             )}
           </div>

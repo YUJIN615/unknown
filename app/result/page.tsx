@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import ProfileChips from "@/components/ProfileChips";
+import Stamp from "@/components/Stamp";
 import Ticket from "@/components/Ticket";
 import { personaOf } from "@/lib/engine";
 import { useProfile } from "@/lib/useProfile";
@@ -28,7 +29,7 @@ export default function ResultPage() {
     <Ticket head="검사 결과" right={new Date().toLocaleDateString("ko-KR")} punch>
       <div className="persona">
         <p className="muted">당신의 여행 성향은</p>
-        <div className={`stamp c-${profile.concept}`}>{persona.name}</div>
+        <Stamp name={persona.name} concept={profile.concept} />
         <p className="persona-desc">{persona.desc}</p>
         <ProfileChips profile={profile} />
       </div>

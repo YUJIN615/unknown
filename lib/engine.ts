@@ -150,6 +150,8 @@ export function buildItinerary(
   opts?: RecOptions,
 ): Stop[][] {
   const regionSpots = SPOTS.filter((s) => s.region === region);
+  // 세부 지역 선택은 하드 필터: 그 지역 안에서 먼저 뽑고, 소진될 때만 같은 권역에서 채운다
+  const areaSpots = areas.length ? regionSpots.filter((s) => areas.includes(s.area)) : regionSpots;
   const used = new Set<string>();
   const days: Stop[][] = [];
   const dayCount = nights + 1;
@@ -160,9 +162,11 @@ export function buildItinerary(
     let prev: Spot | undefined; // 하루 단위 동선: 직전 장소에서 가까운 곳 우선
     for (const [time, cats, label] of slots) {
       const catList = cats.split("|") as Category[];
-      const cands = regionSpots.filter((s) => catList.includes(s.cat));
-      let pick = pickTop(cands, p, 1, used, areas, prev, opts)[0];
-      if (!pick) pick = pickTop(regionSpots, p, 1, used, areas, prev, opts)[0]; // 소진 시 카테고리 무시
+      let pick = pickTop(areaSpots.filter((s) => catList.includes(s.cat)), p, 1, used, areas, prev, opts)[0];
+      if (!pick && areaSpots !== regionSpots)
+        pick = pickTop(regionSpots.filter((s) => catList.includes(s.cat)), p, 1, used, areas, prev, opts)[0]; // 선택 지역 소진 → 같은 권역
+      if (!pick) pick = pickTop(areaSpots, p, 1, used, areas, prev, opts)[0]; // 카테고리 무시
+      if (!pick) pick = pickTop(regionSpots, p, 1, used, areas, prev, opts)[0];
       if (pick) {
         const l = catList.includes("food") && pick.cat !== "food" ? "자유" : label;
         const dist = prev ? (distKm(prev, pick) ?? undefined) : undefined;
@@ -178,6 +182,14 @@ export function buildItinerary(
 /** 당일치기 3코스: 성향 찰떡 / 도전 / 여유 */
 export function buildCourses(region: string, areas: string[], p: Profile, opts?: RecOptions): Course[] {
   const regionSpots = SPOTS.filter((s) => s.region === region);
+  // 세부 지역 선택은 하드 필터 (소진 시에만 권역 폴백)
+  const areaSpots = areas.length ? regionSpots.filter((s) => areas.includes(s.area)) : regionSpots;
+  const pick1 = (cats: Category[], fp: Profile, used: Set<string>, near?: Spot): Spot[] => {
+    let r = pickTop(areaSpots.filter((s) => cats.includes(s.cat)), fp, 1, used, areas, near, opts);
+    if (!r.length && areaSpots !== regionSpots)
+      r = pickTop(regionSpots.filter((s) => cats.includes(s.cat)), fp, 1, used, areas, near, opts);
+    return r;
+  };
   const courses: Course[] = [];
   const titles = ["찰떡 코스", "도전 코스", "여유 코스"];
   const flavors = [p.concept, "act", "heal"] as const;
@@ -186,15 +198,15 @@ export function buildCourses(region: string, areas: string[], p: Profile, opts?:
     const used = new Set(courses.flatMap((c) => c.stops.map((s) => s.name)));
     const flavor = flavors[i] === p.concept && i > 0 ? (i === 1 ? "act" : "heal") : flavors[i];
     const fp: Profile = { ...p, concept: flavor };
-    const morning = pickTop(regionSpots.filter((s) => ["nature", "culture", "activity"].includes(s.cat)), fp, 1, used, areas, undefined, opts);
-    const lunch = pickTop(regionSpots.filter((s) => s.cat === "food"), fp, 1, used, areas, morning[0], opts);
-    const after = pickTop(regionSpots.filter((s) => ["culture", "activity", "nature"].includes(s.cat)), fp, 1, used, areas, lunch[0] ?? morning[0], opts);
+    const morning = pick1(["nature", "culture", "activity"], fp, used);
+    const lunch = pick1(["food"], fp, used, morning[0]);
+    const after = pick1(["culture", "activity", "nature"], fp, used, lunch[0] ?? morning[0]);
     // 카페 타임: 카페가 소진됐으면 가벼운 실내·산책 장소로 대체
-    let rest = pickTop(regionSpots.filter((s) => s.cat === "cafe"), fp, 1, used, areas, after[0] ?? lunch[0], opts);
-    if (!rest.length) rest = pickTop(regionSpots.filter((s) => ["culture", "nature"].includes(s.cat)), fp, 1, used, areas, after[0] ?? lunch[0], opts);
+    let rest = pick1(["cafe"], fp, used, after[0] ?? lunch[0]);
+    if (!rest.length) rest = pick1(["culture", "nature"], fp, used, after[0] ?? lunch[0]);
     // 저녁: 식당 우선, 없으면 야시장·포차 같은 night
-    let dinner = pickTop(regionSpots.filter((s) => s.cat === "food"), fp, 1, used, areas, rest[0] ?? after[0], opts);
-    if (!dinner.length) dinner = pickTop(regionSpots.filter((s) => s.cat === "night"), fp, 1, used, areas, rest[0] ?? after[0], opts);
+    let dinner = pick1(["food"], fp, used, rest[0] ?? after[0]);
+    if (!dinner.length) dinner = pick1(["night"], fp, used, rest[0] ?? after[0]);
     const stops = [...morning, ...lunch, ...after, ...rest, ...dinner];
     if (stops.length < 2) continue;
     courses.push({

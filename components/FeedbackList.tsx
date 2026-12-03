@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useState } from "react";
 import SpotModal from "./SpotModal";
+import Icon from "./Icon";
 import Ticket from "./Ticket";
 import { ACTIVITIES } from "@/lib/activities";
 import { fbKey } from "@/lib/engine";
-import { CAT_LABELS } from "@/lib/meta";
+import { CAT_LABELS, CONCEPTS } from "@/lib/meta";
 import { useFeedback } from "@/lib/prefs";
 import { SPOTS } from "@/lib/spots";
 import type { Spot } from "@/lib/types";
@@ -28,7 +29,7 @@ export default function FeedbackList({ value }: { value: 1 | -1 }) {
   const missing = keys.length - spotRows.length - actRows.length;
 
   const title = value === 1 ? "좋아요" : "별로예요";
-  const emo = value === 1 ? "👍" : "👎";
+  const icon = value === 1 ? "up" : "down";
 
   return (
     <>
@@ -36,10 +37,10 @@ export default function FeedbackList({ value }: { value: 1 | -1 }) {
         ← 저장으로
       </Link>
       <div className="mt10">
-        <Ticket head={title} right={`${emo} ${spotRows.length + actRows.length}`} punch>
+        <Ticket head={title} right={<><Icon name={icon} /> {spotRows.length + actRows.length}</>} punch>
           {spotRows.length + actRows.length === 0 ? (
             <p className="muted">
-              아직 {title} 한 항목이 없어요. 장소 상세나 룰렛 결과에서 {emo} 버튼을 눌러보세요.
+              아직 {title} 한 항목이 없어요. 장소 상세나 룰렛 결과에서 {title} 버튼을 눌러보세요.
             </p>
           ) : (
             <>
@@ -62,7 +63,7 @@ export default function FeedbackList({ value }: { value: 1 | -1 }) {
                   <span className="stop-body">
                     <span className="stop-cat">룰렛 활동</span>
                     <strong className="stop-name">
-                      {a!.emo} {a!.name}
+                      <Icon name={CONCEPTS[a!.tags[0]].icon} /> {a!.name}
                     </strong>
                     <span className="stop-desc">{a!.desc}</span>
                   </span>
@@ -79,7 +80,7 @@ export default function FeedbackList({ value }: { value: 1 | -1 }) {
             </p>
           )}
           <p className="muted hint" style={{ margin: "10px 0 0" }}>
-            장소는 눌러서 상세에서 {emo}를 해제할 수 있어요.
+            장소는 눌러서 상세에서 해제할 수 있어요.
           </p>
         </Ticket>
       </div>

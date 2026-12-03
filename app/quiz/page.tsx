@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import Ticket from "@/components/Ticket";
+import Icon from "@/components/Icon";
 import { CONCEPTS, QUESTIONS } from "@/lib/meta";
 import type { ConceptKey, Profile, QuestionKey } from "@/lib/types";
 import { useProfile } from "@/lib/useProfile";
@@ -71,9 +72,9 @@ export default function QuizPage() {
       <div className="progress">{bars}</div>
       <p className="q-title">마지막! 이번 시즌의 컨셉을 하나 고른다면?</p>
       <div className="concept-grid">
-        {(Object.entries(CONCEPTS) as [ConceptKey, { label: string; emo: string }][]).map(([k, c]) => (
+        {(Object.entries(CONCEPTS) as [ConceptKey, { label: string; icon: string }][]).map(([k, c]) => (
           <button key={k} type="button" onClick={() => finish(k)}>
-            <span className="emo">{c.emo}</span>
+            <span className="emo"><Icon name={c.icon} size={26} /></span>
             <b>{c.label}</b>
           </button>
         ))}

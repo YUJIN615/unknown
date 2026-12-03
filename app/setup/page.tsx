@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Ticket from "@/components/Ticket";
+import Icon from "@/components/Icon";
 import { CONCEPTS } from "@/lib/meta";
 import type { ConceptKey, Profile } from "@/lib/types";
 import { useProfile } from "@/lib/useProfile";
@@ -84,7 +85,7 @@ export default function SetupPage() {
         <div className="seg">
           {(Object.entries(CONCEPTS) as [ConceptKey, { label: string; emo: string }][]).map(([k, c]) => (
             <button key={k} type="button" className={concept === k ? "on" : ""} onClick={() => setConcept(k)}>
-              {c.emo} {c.label}
+              <Icon name={c.icon} /> {c.label}
             </button>
           ))}
         </div>
@@ -95,9 +96,9 @@ export default function SetupPage() {
         value={energy}
         onChange={setEnergy}
         options={[
-          { label: "⚡ 새벽부터 풀일정", v: 2 },
-          { label: "🌗 컨디션 따라", v: 0 },
-          { label: "🛋️ 느긋하게", v: -2 },
+          { label: "새벽부터 풀일정", v: 2 },
+          { label: "컨디션 따라", v: 0 },
+          { label: "느긋하게", v: -2 },
         ]}
       />
       <Seg
@@ -105,9 +106,9 @@ export default function SetupPage() {
         value={outdoor}
         onChange={setOutdoor}
         options={[
-          { label: "🏞️ 야외", v: 2 },
-          { label: "🔁 반반", v: 0 },
-          { label: "🏠 실내", v: -2 },
+          { label: "야외", v: 2 },
+          { label: "반반", v: 0 },
+          { label: "실내", v: -2 },
         ]}
       />
       <Seg
@@ -115,8 +116,8 @@ export default function SetupPage() {
         value={social}
         onChange={setSocial}
         options={[
-          { label: "🎧 혼자·단짝", v: -1 },
-          { label: "👥 여럿이", v: 1 },
+          { label: "혼자·단짝", v: -1 },
+          { label: "여럿이", v: 1 },
         ]}
       />
       <Seg
@@ -124,8 +125,8 @@ export default function SetupPage() {
         value={novelty}
         onChange={setNovelty}
         options={[
-          { label: "🧭 안 가본 곳 개척", v: 1 },
-          { label: "✅ 검증된 곳 위주", v: -1 },
+          { label: "안 가본 곳 개척", v: 1 },
+          { label: "검증된 곳 위주", v: -1 },
         ]}
       />
       <Seg
@@ -133,8 +134,8 @@ export default function SetupPage() {
         value={budget}
         onChange={setBudget}
         options={[
-          { label: "🪙 가성비", v: 1 },
-          { label: "💳 플렉스", v: 3 },
+          { label: "가성비", v: 1 },
+          { label: "플렉스", v: 3 },
         ]}
       />
 
