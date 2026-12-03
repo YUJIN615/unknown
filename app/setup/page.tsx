@@ -83,7 +83,7 @@ export default function SetupPage() {
       <div className="field">
         <label>컨셉 (필수)</label>
         <div className="seg">
-          {(Object.entries(CONCEPTS) as [ConceptKey, { label: string; emo: string }][]).map(([k, c]) => (
+          {(Object.entries(CONCEPTS) as [ConceptKey, { label: string; icon: string }][]).map(([k, c]) => (
             <button key={k} type="button" className={concept === k ? "on" : ""} onClick={() => setConcept(k)}>
               <Icon name={c.icon} /> {c.label}
             </button>
